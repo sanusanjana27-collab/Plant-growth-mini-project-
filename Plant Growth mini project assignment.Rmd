@@ -1,0 +1,111 @@
+---
+title: "Plant growth mini project"
+author: "Sanjana C"
+date: "2026-07-26"
+output: pdf_document
+---
+#Mini Project 
+
+#Plant Growth Expertiment 
+
+
+#1. Load the dataset
+data("PlantGrowth")
+View(PlantGrowth)
+
+#2 calculate mean Plant weight 
+
+tapply(PlantGrowth$weight, PlantGrowth$group, mean)
+
+#Plot 
+
+#Box plot 
+install.packages("ggplot2")
+library(ggplot2)
+
+p_box = ggplot(PlantGrowth, aes(x = group, y = weight,)) +
+  geom_boxplot(alpha = 0.85) +
+  labs(
+    title = "Plant growth exhibited by group",
+    x = "Group",
+    y = "Weight"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+print(p_box)  
+
+#Violin plot 
+
+p_violin = ggplot(PlantGrowth, aes(x = group, y = weight, fill = group)) +
+  geom_violin(trim = FALSE, alpha = 0.85) +
+  labs(
+    title = "Violin Plot of Plant Growth",
+    x = "Group",
+    y = "Weight"
+  ) +
+  theme_minimal()
+print(p_violin)
+
+#Histogram 
+p_hist = ggplot(PlantGrowth, aes(x = weight)) +
+  geom_vline(aes(xintercept = mean(PlantGrowth$weight)),
+             color = "orange", linetype = "dashed", linewidth = 1) +
+  geom_histogram(binwidth = 0.3, fill = "violet", alpha = 0.85) +
+  labs(
+    title = "Histogram of Plant Growth",
+    x = "Weight",
+    y = "Frequency"
+  )+
+  theme_minimal()
+print(p_hist)
+
+#Anova
+
+anova_result = aov(weight ~ group, data = PlantGrowth)
+summary(anova_result)
+
+
+boxplot(weight~ group, data = PlantGrowth,
+        main = "Plant growth by different groups",
+        xlab = "Group", ylab = "Weight",
+        col = c("skyblue", "lightpink", "green")) +
+  theme_minimal()+
+  theme(legend.position = "none")
+print(boxplot)
+
+ggsave("boxplot.png", p_box, width = 7, height = 5, dpi = 300)
+ggsave("violinplot.png", p_violin, width = 7, height = 5, dpi = 300)
+ggsave("histogram.png", p_hist, width = 7, height = 5, dpi = 300)
+
+
+#interpretation
+#The degree of freedom is 2 and the F-value is 4.846 indicating that the treatment groups differ by random variation
+#moreover p-value = 0.0159 which is less than 0.005 and rejects null hypothesis 
+
+#conclusion 
+#the plant groups control"ctrl1", trestment1(trt1), treatment 2(trt2), the avova analysis indicates significant effect of tratment on plant weight 
+# hence rejects the null hypothesis that all 3 groups are equal. furthermore the trt2 shows greater mean plant weight in comaprison to trt1 group.
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars}
+summary(cars)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(pressure)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
